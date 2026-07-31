@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Gate Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js Library via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls for mouse interaction -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h1 class="logo">Quantum<span>Sim</span></h1>
+            <p class="subtitle">Bloch Sphere Visualizer</p>
+
+            <div class="gates-container">
+                <h2>Pauli Gates</h2>
+                <button class="gate-btn" data-gate="X">X Gate <span class="tooltip">PI rotation around X</span></button>
+                <button class="gate-btn" data-gate="Y">Y Gate <span class="tooltip">PI rotation around Y</span></button>
+                <button class="gate-btn" data-gate="Z">Z Gate <span class="tooltip">PI rotation around Z</span></button>
+
+                <h2>Other Gates</h2>
+                <button class="gate-btn" data-gate="H">Hadamard (H) <span class="tooltip">Superposition</span></button>
+                <button class="gate-btn" data-gate="S">Phase (S) <span class="tooltip">PI/2 around Z</span></button>
+                <button class="gate-btn" data-gate="T">T Gate <span class="tooltip">PI/4 around Z</span></button>
+
+                <h2>Utilities</h2>
+                <button class="gate-btn reset-btn" data-gate="RESET">Reset to |0></button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="header">
+                <div class="state-display">
+                    <span class="label">Current State:</span>
+                    <span id="state-vector">|0⟩</span>
+                </div>
+            </header>
+
+            <!-- Gate Info Panel -->
+            <div id="gate-info-panel" class="gate-info-panel hidden">
+                <h3 id="gate-name">Gate Name</h3>
+                <p id="gate-desc">Gate description will appear here.</p>
+            </div>
+
+            <div class="canvas-container">
+                <div id="canvas-wrapper"></div>
+            </div>
+
+            <div class="instructions">
+                <p>Drag to rotate the Bloch sphere. Scroll to zoom. Use the buttons on the left to apply quantum gates.
+                </p>
+            </div>
+
+            <!-- Initial State Panel -->
+            <div class="initial-state-panel">
+                <h2>Initial State</h2>
+                <div class="state-inputs">
+                    <div style="font-size: 12px; color: #8b949e; margin-bottom: 4px;">By Angles</div>
+                    <div class="input-group">
+                        <label for="theta-input">θ (0-360°):</label>
+                        <input type="number" id="theta-input" value="0" min="0" max="360">
+                    </div>
+                    <div class="input-group">
+                        <label for="phi-input">φ (0-360°):</label>
+                        <input type="number" id="phi-input" value="0" min="0" max="360">
+                    </div>
+                    <button class="gate-btn set-state-btn" id="set-angle-btn">Set Angles</button>
+                    
+                    <div style="font-size: 12px; color: #8b949e; margin-top: 12px; margin-bottom: 4px;">By Amplitudes</div>
+                    <div class="input-group">
+                        <label>α (Re, Im):</label>
+                        <div class="complex-inputs">
+                            <input type="number" id="alpha-r" value="1" step="0.1" min="-1" max="1">
+                            <input type="number" id="alpha-i" value="0" step="0.1" min="-1" max="1">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>β (Re, Im):</label>
+                        <div class="complex-inputs">
+                            <input type="number" id="beta-r" value="0" step="0.1" min="-1" max="1">
+                            <input type="number" id="beta-i" value="0" step="0.1" min="-1" max="1">
+                        </div>
+                    </div>
+                    <button class="gate-btn set-state-btn" id="set-amp-btn">Set Amplitudes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
